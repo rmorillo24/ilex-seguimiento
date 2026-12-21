@@ -1,0 +1,33 @@
+{
+ "pasos": [
+  {"id":"COM-01","nombre":"Solicitud recibida","humano":false,"capacidades":["Automatización","Síntesis"]},
+  {"id":"COM-02","nombre":"Primera revisión","humano":true,"capacidades":["Criterio profesional"],"detalle":"Rafael Morillo lee tu solicitud y decide cómo seguir"},
+  {"id":"COM-03","nombre":"Conversación inicial","humano":true,"capacidades":["Criterio profesional"],"solo_si_hay_eventos":true},
+  {"id":"COM-04","nombre":"Análisis de necesidades","humano":false,"capacidades":["Comprensión de texto","Clasificación"]},
+  {"id":"COM-05","nombre":"Investigación del contexto","humano":false,"capacidades":["Investigación","Contraste de fuentes","Cumplimiento normativo"]},
+  {"id":"COM-06","nombre":"Identificación de oportunidades","humano":false,"capacidades":["Análisis","Estimación","Gestión de riesgos"]},
+  {"id":"COM-07","nombre":"Revisión profesional","humano":true,"capacidades":["Supervisión humana"],"detalle":"Rafael Morillo valida cada conclusión antes de que llegue a ti"},
+  {"id":"COM-08","nombre":"Diagnóstico","humano":true,"capacidades":[],"detalle":"Reunión contigo para validar el análisis"}
+ ],
+ "subtareas": {
+  "COM-01.2":"Resumen preparado para el consultor",
+  "COM-04.1":"Necesidades y objetivos estructurados",
+  "COM-04.2":"Clasificación por área de negocio",
+  "COM-04.3":"Detección de tareas repetitivas",
+  "COM-04.4":"Datos que faltan, anotados para la reunión",
+  "COM-05.1":"Revisión de la web pública de la empresa",
+  "COM-05.2":"Noticias y menciones",
+  "COM-05.3":"Normativa aplicable",
+  "COM-06.1":"Cruce con el catálogo de casos de uso",
+  "COM-06.2":"Estimación orientativa de horas recuperables",
+  "COM-06.3":"Evaluación de riesgo según la ley de IA",
+  "COM-07.1":"Preguntas para la reunión"
+ },
+ "despues": [
+  {"id":"COM-09 · COM-10","nombre":"Propuesta a precio cerrado","ia":"redacta el borrador a partir del diagnóstico.","persona":"fija alcance y precio, por escrito."},
+  {"id":"PRO-01","nombre":"Puesta en marcha","ia":"redacta el plan de proyecto.","persona":"lo valida y dirige el arranque."},
+  {"id":"PRO-02 · PRO-03","nombre":"Ejecución y formación","ia":"redacta actas, sigue tareas y prepara materiales.","persona":"valida cada entrega e imparte la formación."},
+  {"id":"PRO-04","nombre":"Seguimiento mensual","ia":"elabora el informe de uso medido.","persona":"lo revisa contigo y ajusta."},
+  {"id":"PRO-05","nombre":"Cierre","ia":"prepara el informe final.","persona":"recoge tu valoración y cierra."}
+ ]
+}
