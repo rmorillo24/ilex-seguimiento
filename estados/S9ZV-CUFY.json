@@ -1,3 +1,20 @@
 {"ref":"S9ZV-CUFY","eventos":[
- {"ts":"2026-12-21T16:07:42+01:00","paso":"COM-01","actor":"auto","evento":"completado","publico":"Solicitud registrada"}
+ {"ts":"2026-12-21T16:07:42+01:00","paso":"COM-01","actor":"auto","evento":"completado","publico":"Solicitud registrada"},
+ {"ts":"2026-12-21T16:39:02+01:00","paso":"COM-02","actor":"persona","evento":"completado","publico":"Primera revisión: la solicitud encaja"},
+ {"ts":"2026-12-21T16:44:30+01:00","paso":"COM-04","actor":"ia","evento":"iniciado","publico":"Análisis de necesidades iniciado"},
+ {"ts":"2026-12-21T16:44:30+01:00","paso":"COM-04.1","actor":"ia","evento":"completado","publico":"Necesidades y objetivos estructurados"},
+ {"ts":"2026-12-21T16:44:30+01:00","paso":"COM-04.2","actor":"ia","evento":"completado","publico":"Clasificación por área de negocio"},
+ {"ts":"2026-12-21T16:44:30+01:00","paso":"COM-04.3","actor":"ia","evento":"completado","publico":"4 posibles tareas repetitivas detectadas"},
+ {"ts":"2026-12-21T16:44:30+01:00","paso":"COM-04.4","actor":"ia","evento":"completado","publico":"Datos que faltan, anotados para la reunión"},
+ {"ts":"2026-12-21T16:44:30+01:00","paso":"COM-04","actor":"ia","evento":"completado","publico":"Análisis de necesidades completado"},
+ {"ts":"2026-12-21T16:45:30+01:00","paso":"COM-05","actor":"ia","evento":"iniciado","publico":"Investigación del contexto iniciada"},
+ {"ts":"2026-12-21T16:45:30+01:00","paso":"COM-05.1","actor":"ia","evento":"completado","publico":"1 página de la web pública revisada"},
+ {"ts":"2026-12-21T16:45:30+01:00","paso":"COM-05.2","actor":"ia","evento":"completado","publico":"2 noticias y menciones revisadas"},
+ {"ts":"2026-12-21T16:45:30+01:00","paso":"COM-05.3","actor":"ia","evento":"completado","publico":"3 normas aplicables identificadas"},
+ {"ts":"2026-12-21T16:45:30+01:00","paso":"COM-05","actor":"ia","evento":"completado","publico":"Investigación del contexto completada"},
+ {"ts":"2026-12-21T16:46:30+01:00","paso":"COM-06","actor":"ia","evento":"iniciado","publico":"Identificación de oportunidades iniciada"},
+ {"ts":"2026-12-21T16:46:30+01:00","paso":"COM-06.1","actor":"ia","evento":"completado","publico":"5 casos de uso evaluados, 4 seleccionados"},
+ {"ts":"2026-12-21T16:46:30+01:00","paso":"COM-06.2","actor":"ia","evento":"completado","publico":"Horas recuperables estimadas de forma orientativa"},
+ {"ts":"2026-12-21T16:46:30+01:00","paso":"COM-06.3","actor":"ia","evento":"completado","publico":"Riesgo según la ley de IA evaluado por caso de uso"},
+ {"ts":"2026-12-21T16:46:30+01:00","paso":"COM-06","actor":"ia","evento":"completado","publico":"Identificación de oportunidades completada"}
 ]}
