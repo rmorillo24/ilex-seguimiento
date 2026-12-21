@@ -1,5 +1,5 @@
 {"ref":"T6TA-LK2Q","eventos":[
  {"ts":"2026-12-21T18:17:58+01:00","paso":"COM-01","actor":"auto","evento":"completado","publico":"Solicitud registrada"},
  {"ts":"2026-12-21T19:15:41+01:00","paso":"COM-02","actor":"persona","evento":"completado","publico":"Primera revisión: necesitamos algún dato más"},
- {"ts":"2026-12-21T19:45:00+01:00","paso":"COM-03","actor":"ia","evento":"iniciado","publico":"Conversación inicial: te escribiremos para aclarar la solicitud"}
+ {"ts":"2026-12-21T19:16:30+01:00","paso":"COM-03","actor":"ia","evento":"iniciado","publico":"Conversación inicial: te escribiremos para aclarar la solicitud"}
 ]}
