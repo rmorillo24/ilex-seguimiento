@@ -1,6 +1,6 @@
 {
  "pasos": [
-  {"id":"COM-01","nombre":"Solicitud recibida","humano":false,"capacidades":["Automatización","Síntesis"]},
+  {"id":"COM-01","nombre":"Solicitud recibida","humano":false,"capacidades":["Registro","Síntesis"]},
   {"id":"COM-02","nombre":"Primera revisión","humano":true,"capacidades":["Criterio profesional"],"detalle":"Rafael Morillo lee tu solicitud y decide cómo seguir"},
   {"id":"COM-03","nombre":"Conversación inicial","humano":true,"capacidades":["Criterio profesional"],"solo_si_hay_eventos":true},
   {"id":"COM-04","nombre":"Análisis de necesidades","humano":false,"capacidades":["Comprensión de texto","Clasificación"]},

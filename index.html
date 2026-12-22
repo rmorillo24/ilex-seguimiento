@@ -18,7 +18,7 @@ header{border-bottom:1px solid var(--line)}
 header .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .marca{display:flex;flex-direction:column;line-height:1.15}.marca b{font:700 18px 'Space Grotesk',sans-serif}.marca span{font-size:13px;color:var(--muted)}
 .muted{color:var(--muted);font-size:13px}
-main{padding:48px 24px 64px;display:flex;flex-direction:column;gap:48px}
+main.wrap{padding:48px 24px 64px;display:flex;flex-direction:column;gap:48px}
 .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
 h1{margin:0;font:600 clamp(30px,5vw,42px)/1.1 'Space Grotesk',sans-serif}
 h2{margin:0;font:600 28px 'Space Grotesk',sans-serif}
@@ -51,13 +51,14 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 .fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .fase{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--soft)}.fase b{font:600 17px/1.2 'Space Grotesk',sans-serif;color:var(--ink)}
 .links{border-top:1px solid var(--line);padding-top:32px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.boton{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--amber);color:var(--ink);font-weight:600;text-decoration:none}
 .aviso{background:#FFF7E8;border:1px solid #F5D9A0;border-radius:12px;padding:12px 16px;font-size:14px}
 footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="marca"><b>Rafael Morillo</b><span>Ilex Consulting</span></div><span class="muted">Página privada · no se indexa</span></div></header>
+<header><div class="wrap"><div class="marca"><b>Rafael Morillo</b><span>Ilex Consulting</span></div><span class="muted" id="aviso-cabecera">Página privada · no se indexa</span></div></header>
 <main class="wrap">
   <div id="error" class="intro" hidden>
     <span class="kicker">Seguimiento de tu solicitud</span>
@@ -87,17 +88,18 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
       <div class="fases" id="fases"></div>
     </section>
     <section class="links" style="margin-top:48px">
-      <b>Mientras esperas</b>
+      <b id="cierre">Mientras esperas</b>
+      <a id="pedir" class="boton" href="https://ilex-consulting.com/contacto/" hidden>Pide tu diagnóstico</a>
       <a href="https://ilex-consulting.com/ejemplos/">Ver ejemplos de IA aplicada</a>
       <a href="https://ilex-consulting.com/">Conoce cómo trabajamos</a>
     </section>
   </div>
 </main>
-<footer><div class="wrap"><span>¿Alguna duda? Responde al correo en el que recibiste este enlace.</span><span>Ilex Consulting · ilex-consulting.com</span></div></footer>
+<footer><div class="wrap"><span id="duda">¿Alguna duda? Responde al correo en el que recibiste este enlace.</span><span>Ilex Consulting · ilex-consulting.com</span></div></footer>
 <script>
 (function () {
   var MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-  var ACTOR = {ia: ['IA','t-ia'], persona: ['Rafael Morillo','t-persona'], auto: ['Automático','t-auto'], cliente: ['Tú','t-auto']};
+  var ACTOR = {ia: ['IA','t-ia'], persona: ['Rafael Morillo','t-persona'], auto: ['Sistema','t-auto'], cliente: ['Tú','t-auto']};
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function fecha(ts) { var d = new Date(ts); var p = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'}).formatToParts(d); var g = {}; p.forEach(function (x) { g[x.type] = x.value; }); return g.day + ' ' + MESES[+g.month - 1] + ' ' + g.year + ', ' + g.hour + ':' + g.minute; }
   function fallo() { document.getElementById('error').hidden = false; }
@@ -112,6 +114,12 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
     var ev = (est.eventos || []).slice().sort(function (a, b) { return a.ts < b.ts ? -1 : 1; });
     document.getElementById('ref').textContent = ref;
     document.getElementById('ejemplo').hidden = !est.ejemplo;
+    if (est.ejemplo) {
+      document.getElementById('aviso-cabecera').textContent = 'Ejemplo con datos ficticios';
+      document.getElementById('cierre').textContent = '¿Quieres ver el tuyo?';
+      document.getElementById('pedir').hidden = false;
+      document.getElementById('duda').textContent = 'Así verá cada cliente el estado de su solicitud.';
+    }
     if (ev.length) document.getElementById('actualizado').textContent = 'Última actualización: ' + fecha(ev[ev.length - 1].ts);
     var ultimo = {}; ev.forEach(function (e) { ultimo[e.paso] = e; });
     var pasos = cat.pasos.filter(function (p) {
