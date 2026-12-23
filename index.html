@@ -18,7 +18,7 @@ header{border-bottom:1px solid var(--line)}
 header .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .marca{display:flex;flex-direction:column;line-height:1.15}.marca b{font:700 18px 'Space Grotesk',sans-serif}.marca span{font-size:13px;color:var(--muted)}
 .muted{color:var(--muted);font-size:13px}
-main{padding:48px 24px 64px;display:flex;flex-direction:column;gap:48px}
+main.wrap{padding:48px 24px 64px;display:flex;flex-direction:column;gap:48px}
 .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
 h1{margin:0;font:600 clamp(30px,5vw,42px)/1.1 'Space Grotesk',sans-serif}
 h2{margin:0;font:600 28px 'Space Grotesk',sans-serif}
@@ -36,7 +36,6 @@ ol.pasos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;f
 .cuerpo{flex:1;min-width:0;padding-bottom:28px}
 .caja{display:flex;flex-direction:column;gap:10px;padding-top:4px}.caja.curso{background:#FFF7E8;border:1px solid #F5D9A0;border-radius:12px;padding:16px 20px}
 .titulo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.titulo b{font-size:17px}
-.sid{font:11.5px ui-monospace,Menlo,monospace;color:var(--muted)}
 .badge{font-size:12px;font-weight:600;background:var(--amber);border-radius:999px;padding:2px 10px}
 .tag{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .t-ia{background:#E8EEF8;color:#1F3A66}.t-persona{background:#FBEBD0;color:#6B4510}.t-auto{background:#EEF0F3;color:var(--soft)}
@@ -51,13 +50,14 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 .fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .fase{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--soft)}.fase b{font:600 17px/1.2 'Space Grotesk',sans-serif;color:var(--ink)}
 .links{border-top:1px solid var(--line);padding-top:32px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.boton{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--amber);color:var(--ink);font-weight:600;text-decoration:none}
 .aviso{background:#FFF7E8;border:1px solid #F5D9A0;border-radius:12px;padding:12px 16px;font-size:14px}
 footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="marca"><b>Rafael Morillo</b><span>Ilex Consulting</span></div><span class="muted">Página privada · no se indexa</span></div></header>
+<header><div class="wrap"><div class="marca"><b>Rafael Morillo</b><span>Ilex Consulting</span></div><span class="muted" id="aviso-cabecera">Página privada · no se indexa</span></div></header>
 <main class="wrap">
   <div id="error" class="intro" hidden>
     <span class="kicker">Seguimiento de tu solicitud</span>
@@ -69,7 +69,7 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
       <span class="kicker">Seguimiento de tu solicitud</span>
       <p id="ejemplo" class="aviso" hidden>Esto es un ejemplo con datos ficticios.</p>
       <h1 id="titular"></h1>
-      <p>Rafael Morillo revisa cada solicitud en persona y la IA adelanta el análisis. Cada línea de esta página corresponde a una tarea registrada en nuestro proceso, con su código.</p>
+      <p>Rafael Morillo revisa cada solicitud en persona y la IA adelanta el análisis. Cada línea de esta página corresponde a una tarea registrada en nuestro proceso.</p>
       <div class="meta"><span>Referencia <span class="ref" id="ref"></span></span><span id="actualizado"></span></div>
       <div class="bar"><div id="barra"></div></div>
     </div>
@@ -83,21 +83,22 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
     </div>
     <section style="display:flex;flex-direction:column;gap:16px;margin-top:48px">
       <h2>Qué viene después</h2>
-      <p style="margin:0;color:var(--soft);max-width:720px">Después del diagnóstico, el mismo proceso continúa con códigos propios. En cada fase la IA prepara y Rafael Morillo decide.</p>
+      <p style="margin:0;color:var(--soft);max-width:720px">Después del diagnóstico, el mismo proceso continúa. En cada fase la IA prepara y Rafael Morillo decide.</p>
       <div class="fases" id="fases"></div>
     </section>
     <section class="links" style="margin-top:48px">
-      <b>Mientras esperas</b>
+      <b id="cierre">Mientras esperas</b>
+      <a id="pedir" class="boton" href="https://ilex-consulting.com/contacto/" hidden>Pide tu diagnóstico</a>
       <a href="https://ilex-consulting.com/ejemplos/">Ver ejemplos de IA aplicada</a>
       <a href="https://ilex-consulting.com/">Conoce cómo trabajamos</a>
     </section>
   </div>
 </main>
-<footer><div class="wrap"><span>¿Alguna duda? Responde al correo en el que recibiste este enlace.</span><span>Ilex Consulting · ilex-consulting.com</span></div></footer>
+<footer><div class="wrap"><span id="duda">¿Alguna duda? Responde al correo en el que recibiste este enlace.</span><span>Ilex Consulting · ilex-consulting.com</span></div></footer>
 <script>
 (function () {
   var MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-  var ACTOR = {ia: ['IA','t-ia'], persona: ['Rafael Morillo','t-persona'], auto: ['Automático','t-auto'], cliente: ['Tú','t-auto']};
+  var ACTOR = {ia: ['IA','t-ia'], persona: ['Rafael Morillo','t-persona'], auto: ['Sistema','t-auto'], cliente: ['Tú','t-auto']};
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function fecha(ts) { var d = new Date(ts); var p = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'}).formatToParts(d); var g = {}; p.forEach(function (x) { g[x.type] = x.value; }); return g.day + ' ' + MESES[+g.month - 1] + ' ' + g.year + ', ' + g.hour + ':' + g.minute; }
   function fallo() { document.getElementById('error').hidden = false; }
@@ -112,6 +113,12 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
     var ev = (est.eventos || []).slice().sort(function (a, b) { return a.ts < b.ts ? -1 : 1; });
     document.getElementById('ref').textContent = ref;
     document.getElementById('ejemplo').hidden = !est.ejemplo;
+    if (est.ejemplo) {
+      document.getElementById('aviso-cabecera').textContent = 'Ejemplo con datos ficticios';
+      document.getElementById('cierre').textContent = '¿Quieres ver el tuyo?';
+      document.getElementById('pedir').hidden = false;
+      document.getElementById('duda').textContent = 'Así verá cada cliente el estado de su solicitud.';
+    }
     if (ev.length) document.getElementById('actualizado').textContent = 'Última actualización: ' + fecha(ev[ev.length - 1].ts);
     var ultimo = {}; ev.forEach(function (e) { ultimo[e.paso] = e; });
     var pasos = cat.pasos.filter(function (p) {
@@ -139,7 +146,7 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
       if (i < n - 1) riel.appendChild(el('span', 'linea' + (s === 'hecho' ? ' hecha' : '')));
       li.appendChild(riel);
       var cuerpo = el('div', 'cuerpo'), caja = el('div', 'caja' + (s === 'curso' ? ' curso' : ''));
-      var t = el('div', 'titulo'); t.appendChild(el('b', null, p.nombre)); t.appendChild(el('span', 'sid', p.id));
+      var t = el('div', 'titulo'); t.appendChild(el('b', null, p.nombre));
       if (p.humano) t.appendChild(el('span', 'tag t-persona', 'Paso humano'));
       if (s === 'curso') t.appendChild(el('span', 'badge', 'En curso'));
       caja.appendChild(t);
@@ -152,7 +159,7 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
         subs.forEach(function (k) {
           var e = ultimo[k], sli = el('li'), ok = e.evento === 'completado';
           sli.appendChild(el('span', 'st', ok ? '✓' : '●'));
-          var txt = el('span', null, (e.publico || cat.subtareas[k]) + ' '); txt.style.flex = '1'; txt.appendChild(el('span', 'sid', k)); sli.appendChild(txt);
+          var txt = el('span', null, e.publico || cat.subtareas[k]); txt.style.flex = '1'; sli.appendChild(txt);
           var a = ACTOR[e.actor] || ACTOR.auto; sli.appendChild(el('span', 'tag ' + a[1], a[0]));
           ul.appendChild(sli);
         });
@@ -173,12 +180,12 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
     stats.forEach(function (s) { var d = el('div'); d.appendChild(el('b', null, String(s[0]))); d.appendChild(el('span', null, s[1])); st.appendChild(d); });
     var log = document.getElementById('log');
     ev.slice().reverse().slice(0, 8).forEach(function (e) {
-      var a = ACTOR[e.actor] || ACTOR.auto, li = el('li'), sm = el('small', null, fecha(e.ts) + ' · ' + a[0] + ' · ');
-      sm.appendChild(el('span', 'sid', e.paso)); li.appendChild(sm); li.appendChild(el('span', null, e.publico || '')); log.appendChild(li);
+      var a = ACTOR[e.actor] || ACTOR.auto, li = el('li'), sm = el('small', null, fecha(e.ts) + ' · ' + a[0]);
+      li.appendChild(sm); li.appendChild(el('span', null, e.publico || '')); log.appendChild(li);
     });
     var fs = document.getElementById('fases');
     cat.despues.forEach(function (f) {
-      var d = el('div', 'fase'); d.appendChild(el('span', 'sid', f.id)); d.appendChild(el('b', null, f.nombre));
+      var d = el('div', 'fase'); d.appendChild(el('b', null, f.nombre));
       var a = el('span'); a.appendChild(el('strong', null, 'IA: ')); a.appendChild(document.createTextNode(f.ia)); d.appendChild(a);
       var b = el('span'); b.appendChild(el('strong', null, 'Rafael: ')); b.appendChild(document.createTextNode(f.persona)); d.appendChild(b);
       fs.appendChild(d);
