@@ -36,7 +36,6 @@ ol.pasos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;f
 .cuerpo{flex:1;min-width:0;padding-bottom:28px}
 .caja{display:flex;flex-direction:column;gap:10px;padding-top:4px}.caja.curso{background:#FFF7E8;border:1px solid #F5D9A0;border-radius:12px;padding:16px 20px}
 .titulo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.titulo b{font-size:17px}
-.sid{font:11.5px ui-monospace,Menlo,monospace;color:var(--muted)}
 .badge{font-size:12px;font-weight:600;background:var(--amber);border-radius:999px;padding:2px 10px}
 .tag{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .t-ia{background:#E8EEF8;color:#1F3A66}.t-persona{background:#FBEBD0;color:#6B4510}.t-auto{background:#EEF0F3;color:var(--soft)}
@@ -70,7 +69,7 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
       <span class="kicker">Seguimiento de tu solicitud</span>
       <p id="ejemplo" class="aviso" hidden>Esto es un ejemplo con datos ficticios.</p>
       <h1 id="titular"></h1>
-      <p>Rafael Morillo revisa cada solicitud en persona y la IA adelanta el análisis. Cada línea de esta página corresponde a una tarea registrada en nuestro proceso, con su código.</p>
+      <p>Rafael Morillo revisa cada solicitud en persona y la IA adelanta el análisis. Cada línea de esta página corresponde a una tarea registrada en nuestro proceso.</p>
       <div class="meta"><span>Referencia <span class="ref" id="ref"></span></span><span id="actualizado"></span></div>
       <div class="bar"><div id="barra"></div></div>
     </div>
@@ -84,7 +83,7 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
     </div>
     <section style="display:flex;flex-direction:column;gap:16px;margin-top:48px">
       <h2>Qué viene después</h2>
-      <p style="margin:0;color:var(--soft);max-width:720px">Después del diagnóstico, el mismo proceso continúa con códigos propios. En cada fase la IA prepara y Rafael Morillo decide.</p>
+      <p style="margin:0;color:var(--soft);max-width:720px">Después del diagnóstico, el mismo proceso continúa. En cada fase la IA prepara y Rafael Morillo decide.</p>
       <div class="fases" id="fases"></div>
     </section>
     <section class="links" style="margin-top:48px">
@@ -147,7 +146,7 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
       if (i < n - 1) riel.appendChild(el('span', 'linea' + (s === 'hecho' ? ' hecha' : '')));
       li.appendChild(riel);
       var cuerpo = el('div', 'cuerpo'), caja = el('div', 'caja' + (s === 'curso' ? ' curso' : ''));
-      var t = el('div', 'titulo'); t.appendChild(el('b', null, p.nombre)); t.appendChild(el('span', 'sid', p.id));
+      var t = el('div', 'titulo'); t.appendChild(el('b', null, p.nombre));
       if (p.humano) t.appendChild(el('span', 'tag t-persona', 'Paso humano'));
       if (s === 'curso') t.appendChild(el('span', 'badge', 'En curso'));
       caja.appendChild(t);
@@ -160,7 +159,7 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
         subs.forEach(function (k) {
           var e = ultimo[k], sli = el('li'), ok = e.evento === 'completado';
           sli.appendChild(el('span', 'st', ok ? '✓' : '●'));
-          var txt = el('span', null, (e.publico || cat.subtareas[k]) + ' '); txt.style.flex = '1'; txt.appendChild(el('span', 'sid', k)); sli.appendChild(txt);
+          var txt = el('span', null, e.publico || cat.subtareas[k]); txt.style.flex = '1'; sli.appendChild(txt);
           var a = ACTOR[e.actor] || ACTOR.auto; sli.appendChild(el('span', 'tag ' + a[1], a[0]));
           ul.appendChild(sli);
         });
@@ -181,12 +180,12 @@ footer{background:var(--ink);color:#C9CFD8;font-size:14px}footer .wrap{padding-t
     stats.forEach(function (s) { var d = el('div'); d.appendChild(el('b', null, String(s[0]))); d.appendChild(el('span', null, s[1])); st.appendChild(d); });
     var log = document.getElementById('log');
     ev.slice().reverse().slice(0, 8).forEach(function (e) {
-      var a = ACTOR[e.actor] || ACTOR.auto, li = el('li'), sm = el('small', null, fecha(e.ts) + ' · ' + a[0] + ' · ');
-      sm.appendChild(el('span', 'sid', e.paso)); li.appendChild(sm); li.appendChild(el('span', null, e.publico || '')); log.appendChild(li);
+      var a = ACTOR[e.actor] || ACTOR.auto, li = el('li'), sm = el('small', null, fecha(e.ts) + ' · ' + a[0]);
+      li.appendChild(sm); li.appendChild(el('span', null, e.publico || '')); log.appendChild(li);
     });
     var fs = document.getElementById('fases');
     cat.despues.forEach(function (f) {
-      var d = el('div', 'fase'); d.appendChild(el('span', 'sid', f.id)); d.appendChild(el('b', null, f.nombre));
+      var d = el('div', 'fase'); d.appendChild(el('b', null, f.nombre));
       var a = el('span'); a.appendChild(el('strong', null, 'IA: ')); a.appendChild(document.createTextNode(f.ia)); d.appendChild(a);
       var b = el('span'); b.appendChild(el('strong', null, 'Rafael: ')); b.appendChild(document.createTextNode(f.persona)); d.appendChild(b);
       fs.appendChild(d);
